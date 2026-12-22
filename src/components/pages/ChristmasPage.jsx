@@ -166,12 +166,10 @@ const Step = ({ icon: Icon, title, children }) => (
   </li>
 );
 
+// The deadline question only while a last day to order is set (src/data/christmas.js)
 const FAQ = {
   ro: [
-    {
-      q: 'Până când pot comanda?',
-      a: `Până pe ${christmas.orderBy}.`,
-    },
+    ...(christmas.orderBy ? [{ q: 'Până când pot comanda?', a: `Până pe ${christmas.orderBy}.` }] : []),
     {
       q: 'Cum comand?',
       a: `Ne scrii pe WhatsApp, prin SMS sau ne suni la ${phoneInText}: ne spui ce produse vrei, ce cantitate și când dorești comanda. Plătești avansul și îți confirmăm comanda.`,
@@ -190,10 +188,7 @@ const FAQ = {
     },
   ],
   en: [
-    {
-      q: 'Until when can I order?',
-      a: `Until ${christmas.orderByEn}.`,
-    },
+    ...(christmas.orderByEn ? [{ q: 'Until when can I order?', a: `Until ${christmas.orderByEn}.` }] : []),
     {
       q: 'How do I order?',
       a: `Message us on WhatsApp, send us a text or call us at ${phoneInText}: tell us which products you want, how much of each and when you need your order. You pay the advance and we confirm your order.`,
@@ -234,8 +229,8 @@ const ChristmasPage = ({ language }) => {
             </h1>
             <p className="mt-6 text-lg text-white/90 leading-relaxed max-w-xl mx-auto lg:mx-0">
               {en
-                ? `Everything is made in our lab in Cluj-Napoca. Orders until ${christmas.orderByEn}, with pickup from the lab or delivery on ${pickupDays(language)}.`
-                : `Totul e făcut în laboratorul nostru din Cluj-Napoca. Comenzi până pe ${christmas.orderBy}, cu ridicare din laborator sau livrare pe ${pickupDays(language)}.`}
+                ? `Everything is made in our lab in Cluj-Napoca. ${christmas.orderByEn ? `Orders until ${christmas.orderByEn}, with pickup` : 'Pickup'} from the lab or delivery on ${pickupDays(language)}.`
+                : `Totul e făcut în laboratorul nostru din Cluj-Napoca. ${christmas.orderBy ? `Comenzi până pe ${christmas.orderBy}, cu ridicare` : 'Ridicare'} din laborator sau livrare pe ${pickupDays(language)}.`}
             </p>
             <div className="mt-8 flex flex-wrap gap-3 justify-center lg:justify-start">
               <WhatsAppLink language={language} className={`inline-flex items-center gap-2 rounded-full ${festiveColors} font-semibold px-7 py-3.5 uppercase tracking-wide text-sm transition`}>
@@ -290,8 +285,8 @@ const ChristmasPage = ({ language }) => {
           </ol>
           <p className="mt-8 rounded-2xl px-6 py-4 text-center text-white text-lg font-semibold" style={{ backgroundColor: NAVY }}>
             {en
-              ? `Orders are taken until ${christmas.orderByEn}. The offer is also valid for New Year’s Eve.`
-              : `Comenzile se primesc până pe ${christmas.orderBy}. Oferta e valabilă și pentru Revelion.`}
+              ? `${christmas.orderByEn ? `Orders are taken until ${christmas.orderByEn}. ` : ''}The offer is also valid for New Year’s Eve.`
+              : `${christmas.orderBy ? `Comenzile se primesc până pe ${christmas.orderBy}. ` : ''}Oferta e valabilă și pentru Revelion.`}
           </p>
         </div>
       </section>
@@ -356,10 +351,12 @@ const ChristmasPage = ({ language }) => {
         <div className="max-w-3xl mx-auto px-4">
           <div className="rounded-2xl bg-white shadow-lg px-5 py-8 sm:p-10 text-center">
             <h2 className="font-serif text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>{en ? 'Order early' : 'Comandă din timp'}</h2>
-            <p className="mt-3 text-gray-700 text-lg">
-              {en ? 'Orders are taken until' : 'Comenzile se primesc până pe'}{' '}
-              <strong className="whitespace-nowrap">{en ? christmas.orderByEn : christmas.orderBy}</strong>.
-            </p>
+            {christmas.orderBy && (
+              <p className="mt-3 text-gray-700 text-lg">
+                {en ? 'Orders are taken until' : 'Comenzile se primesc până pe'}{' '}
+                <strong className="whitespace-nowrap">{en ? christmas.orderByEn : christmas.orderBy}</strong>.
+              </p>
+            )}
             {/* stacked on phones, in a row from tablets up */}
             <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
               <WhatsAppLink language={language} className={`${orderButton} py-3.5`}>{en ? 'Order on WhatsApp' : 'Comandă pe WhatsApp'}</WhatsAppLink>

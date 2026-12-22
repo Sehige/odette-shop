@@ -11,7 +11,7 @@ import { startServer } from './serve.mjs';
 import { christmas } from '../src/data/christmas.js';
 
 // The Christmas banner and buttons show until the last day to order (src/lib/christmasBanner.js)
-const christmasOn = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest' }).format(new Date()) <= christmas.bannerUntil;
+const christmasOn = !christmas.bannerUntil || new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest' }).format(new Date()) <= christmas.bannerUntil;
 
 const executablePath = [
   process.env.CHROME_PATH,

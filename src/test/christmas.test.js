@@ -90,11 +90,15 @@ describe('Christmas offer', () => {
   });
 
   it('the homepage banner shows until the end of the last day to order, in Romania', () => {
-    expect(christmasBannerOn(new Date('2026-11-24T12:00:00+02:00'))).toBe(true);
-    expect(christmasBannerOn(new Date('2026-12-21T23:59:00+02:00'))).toBe(true);
-    expect(christmasBannerOn(new Date('2026-12-22T00:01:00+02:00'))).toBe(false);
+    expect(christmasBannerOn(new Date('2026-11-24T12:00:00+02:00'), '2026-12-21')).toBe(true);
+    expect(christmasBannerOn(new Date('2026-12-21T23:59:00+02:00'), '2026-12-21')).toBe(true);
+    expect(christmasBannerOn(new Date('2026-12-22T00:01:00+02:00'), '2026-12-21')).toBe(false);
     // 22:30 UTC on the 21st is already the 22nd in Romania
-    expect(christmasBannerOn(new Date('2026-12-21T22:30:00Z'))).toBe(false);
+    expect(christmasBannerOn(new Date('2026-12-21T22:30:00Z'), '2026-12-21')).toBe(false);
+  });
+
+  it('with no last day to order, the banner stays', () => {
+    expect(christmasBannerOn(new Date('2027-01-15T12:00:00+02:00'), null)).toBe(true);
   });
 
   it('every photo the shop SQL names is in public/foto/craciun (scripts/christmas-products-sql.mjs)', () => {
@@ -105,7 +109,8 @@ describe('Christmas offer', () => {
     for (const photo of photos) expect(fs.existsSync(path.join('public/foto/craciun', photo)), photo).toBe(true);
   });
 
-  it('the order deadline is set', () => {
-    expect(christmas.orderBy).toBe('21 decembrie');
+  it('the last day to order is set in both languages and for the banner, or nowhere', () => {
+    const set = [christmas.orderBy, christmas.orderByEn, christmas.bannerUntil].map(Boolean);
+    expect(new Set(set).size, JSON.stringify(set)).toBe(1);
   });
 });

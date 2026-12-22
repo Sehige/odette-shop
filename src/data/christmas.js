@@ -9,11 +9,13 @@ export const christmas = {
   // last change of this offer, for the sitemap
   updated: '2026-11-24',
 
-  // last day to order
-  orderBy: '21 decembrie',
-  orderByEn: '21 December',
-  // the homepage opens with the Christmas banner until this day (the last day to order)
-  bannerUntil: '2026-12-21',
+  // last day to order (e.g. '29 decembrie' / '29 December'); null = no deadline, and the site names none.
+  // Since 22 December 2026 the owner keeps the offer open until they say otherwise.
+  orderBy: null,
+  orderByEn: null,
+  // the homepage opens with the Christmas banner until this day (the last day to order, e.g. '2026-12-29');
+  // null = it stays, with the "Crăciun" buttons, until a day is set here
+  bannerUntil: null,
 
   // Orders are picked up from the lab or delivered only on these days, so everything is fresh
   pickup: [

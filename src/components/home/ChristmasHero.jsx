@@ -46,8 +46,8 @@ const ChristmasHero = ({ language }) => {
           </h1>
           <p className="mt-5 text-lg text-white/90 leading-relaxed">
             {en
-              ? `Babka, gift boxes and festive pastries, made in our lab in Cluj-Napoca. Orders until ${christmas.orderByEn}.`
-              : `Cozonac babka, cutii cadou și prăjituri de sărbători, făcute în laboratorul nostru din Cluj-Napoca. Comenzi până pe ${christmas.orderBy}.`}
+              ? `Babka, gift boxes and festive pastries, made in our lab in Cluj-Napoca.${christmas.orderByEn ? ` Orders until ${christmas.orderByEn}.` : ''}`
+              : `Cozonac babka, cutii cadou și prăjituri de sărbători, făcute în laboratorul nostru din Cluj-Napoca.${christmas.orderBy ? ` Comenzi până pe ${christmas.orderBy}.` : ''}`}
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 justify-center lg:justify-start">
             <Link

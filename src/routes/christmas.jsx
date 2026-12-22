@@ -26,8 +26,9 @@ export const meta = () =>
   buildMeta({
     title: 'Cutii de Crăciun și cozonac babka în Cluj-Napoca',
     path: PATH,
-    description:
-      `Cutii cadou cu prăjituri, cozonac babka, linzere și fursecuri de Crăciun, făcute în Cluj-Napoca. Comenzi până pe ${christmas.orderBy}, cu ridicare sau livrare.`,
+    description: christmas.orderBy
+      ? `Cutii cadou cu prăjituri, cozonac babka, linzere și fursecuri de Crăciun, făcute în Cluj-Napoca. Comenzi până pe ${christmas.orderBy}, cu ridicare sau livrare.`
+      : 'Cutii cadou cu prăjituri, cozonac babka, linzere și fursecuri de Crăciun, făcute în Cluj-Napoca, cu ridicare sau livrare.',
     image: `${seoConfig.siteUrl}/craciun-og.jpg`,
     jsonLd: [
       breadcrumbJsonLd([
